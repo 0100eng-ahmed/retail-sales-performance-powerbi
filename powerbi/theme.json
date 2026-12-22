@@ -1,0 +1,15 @@
+{
+  "name": "Retail Executive - Midnight Teal",
+  "dataColors": ["#16B8A6", "#4C8BF5", "#F5B544", "#A78BFA", "#F07878", "#6B9E8A", "#7A8CA5"],
+  "background": "#0B1220",
+  "foreground": "#E8EEF7",
+  "tableAccent": "#16B8A6",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{"fontFace": "Aptos Display", "fontSize": 12, "color": {"solid": {"color": "#E8EEF7"}}}],
+        "labels": [{"fontFace": "Aptos", "color": {"solid": {"color": "#B7C3D6"}}}]
+      }
+    }
+  }
+}

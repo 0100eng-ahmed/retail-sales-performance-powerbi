@@ -37,7 +37,10 @@ Order dates: 2014-01-03 through 2017-12-30. Raw workbook is excluded because it 
 - Ship Date is malformed/ambiguous integer-like data; shipping-duration metrics are withheld until encoding is verified.
 - Return flags are order-level. Associated order sales are not refund values and must not be deducted as net sales.
 
-See documentation/business_story.md, documentation/data_quality_report.json, documentation/data_dictionary.md, and documentation/powerbi_model_design.md.
+See documentation/business_story.md, documentation/customer_rfm_methodology.md, documentation/data_quality_report.json, documentation/data_dictionary.md, and documentation/powerbi_model_design.md.
+
+### Customer RFM analysis
+A historical, quintile-based RFM segmentation was calculated for all 793 customers. The largest group is Needs Attention (229 customers); Champions (106 customers) account for $560.5K in recorded sales. Segment labels are heuristic, relative to the dataset end date (2017-12-30), and are not churn predictions.
 
 ## Structure
 - analysis/: aggregate CSV outputs

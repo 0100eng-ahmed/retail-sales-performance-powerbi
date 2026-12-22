@@ -1,6 +1,6 @@
 # Retail Sales & Business Performance Analytics
 
-An end-to-end retail business intelligence portfolio project: source profiling, exploratory analysis, business storytelling, a dimensional Power BI semantic model, DAX measures, and a six-page Power BI report.
+An end-to-end retail business intelligence portfolio project: source profiling, exploratory analysis, business storytelling, a dimensional Power BI semantic model, DAX measures, and a redesigned four-page Power BI report.
 
 ## Included project assets
 
@@ -72,6 +72,10 @@ python scripts/validate_project.py
 ```
 
 The analysis script reads the workbook and writes aggregate CSV outputs. It does not modify the source workbook.
+
+## Redesigned report experience
+
+The latest PBIP archive consolidates the report into four focused pages: **Executive Overview**, **Sales & Product Intelligence**, **Market & Customer Intelligence**, and **Returns & Fulfillment**. It uses an Arctic Blue / Baby Blue theme, a wider 16:9 canvas, a native page navigator, and right-side slicer rails where relevant. The report keeps the existing semantic model and measure definitions; one redundant annual table visual was removed to reduce clutter.
 
 ## Power BI project setup
 

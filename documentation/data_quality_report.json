@@ -1,0 +1,30 @@
+{
+  "source_file": "1- Raw Data - Business Data Set.xlsx",
+  "sheets": {
+    "Orders": {"rows": 9994, "columns": 20},
+    "Return": {"rows": 296, "columns": 2},
+    "People": {"rows": 4, "columns": 2}
+  },
+  "orders": {
+    "date_min": "2014-01-03",
+    "date_max": "2017-12-30",
+    "null_counts": {"source_columns": "No null values detected across the 20 Orders source columns"},
+    "duplicate_full_rows": 0,
+    "duplicate_row_id": 0,
+    "distinct_order_ids": 5009,
+    "distinct_customers": 793,
+    "distinct_products": 1862,
+    "ship_date_type": "int64",
+    "ship_date_string_length_counts": {"8": 1797, "9": 5638, "10": 2559},
+    "postal_code_type": "int64",
+    "discount_min": 0.0,
+    "discount_max": 0.8
+  },
+  "returns": {"unique_order_ids": 296, "unmatched_order_ids": 0, "duplicate_order_ids": 0},
+  "people": {"duplicate_regions": 0, "regions_missing_from_people": []},
+  "limitations": [
+    "Ship Date appears as integer-like values with inconsistent string lengths; no shipping duration calculations are published.",
+    "Return is an order-level flag with no refund amount, returned quantity, return date, reason, or line-level allocation.",
+    "Currency metadata is not explicitly present in workbook; dollar display is provisional based on dataset convention."
+  ]
+}

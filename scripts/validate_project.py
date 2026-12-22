@@ -13,14 +13,14 @@ def unquote(value):
 tables = {}
 for file in (MODEL / "tables").glob("*.tmdl"):
     text = file.read_text(encoding="utf-8")
-    header = re.search(r"(?m)^table\\s+(.+)$", text)
+    header = re.search(r"(?m)^table\s+(.+)$", text)
     if not header:
         continue
     table = unquote(header.group(1))
     cols, measures = set(), set()
     for line in text.splitlines():
-        cm = re.match(r"\\s*column\\s+(.+?)\\s*$", line)
-        mm = re.match(r"\\s*measure\\s+(.+?)\\s*=", line)
+        cm = re.match(r"\s*column\s+(.+?)\s*$", line)
+        mm = re.match(r"\s*measure\s+(.+?)\s*=", line)
         if cm: cols.add(unquote(cm.group(1)))
         if mm: measures.add(unquote(mm.group(1)))
     tables[table] = {"columns": cols, "measures": measures}
@@ -63,6 +63,6 @@ print(f"JSON files validated: {len(json_files)}")
 print(f"Model tables found: {len(tables)}")
 print(f"Report visuals validated: {len(visual_files)}")
 if errors:
-    print("ERRORS:\\n" + "\\n".join(errors))
+    print("ERRORS:\n" + "\n".join(errors))
     sys.exit(1)
 print("PASS: static structure and report field references are consistent.")

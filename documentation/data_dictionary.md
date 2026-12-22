@@ -33,3 +33,9 @@
 - Region: assigned region.
 
 Types reflect the uploaded workbook as read by Python/openpyxl. Confirm business definitions and currency metadata with the data owner.
+
+
+## Additional modeling decisions
+- Postal Code is stored as text and left-padded to five characters. The source contains 449 four-digit values (for example, 1040), so integer storage would lose leading zeroes.
+- Product ID is the model key (1,862 distinct IDs). Thirty-two IDs have more than one Product Name in the source. The model groups by Product ID and chooses the alphabetically first distinct name deterministically; the original line-level product name remains available in the hidden fact attribute.
+- Geography is keyed by a composite GeoKey built from Location, State, Postal Code, and Region. Region alone is not unique at the geography grain.

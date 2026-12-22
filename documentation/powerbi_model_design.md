@@ -23,3 +23,11 @@ Use one-to-many, single-direction relationships from dimensions to FactSales. Av
 - Consider Postal Code as text to preserve leading zeros.
 
 Use explicit measures, hide technical keys, mark the date table, document measures, use display folders and format strings, and reconcile headline measures to independent source aggregates.
+
+
+## Implemented model details
+The PBIP project includes FactSales, DimDate, DimCustomer, DimProduct, DimGeography, DimShipMode, and _Measures. Five single-direction dimension-to-fact relationships are defined. Returns are merged into FactSales as an order-level Boolean flag to avoid a second ambiguous filter path.
+
+Postal codes are normalized to five-character text in Power Query. Product dimension rows are grouped by Product ID; 32 conflicting product labels are resolved with a deterministic alphabetical-first rule and disclosed in the data-quality report.
+
+The Date dimension is generated as a continuous Power Query table from January 1 of the first order year through December 31 of the last order year. After opening the project, mark DimDate[Date] as the date column in Desktop.

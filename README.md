@@ -56,8 +56,12 @@ Python 3.10+, pandas, openpyxl:
 
 The script reads the source and writes aggregate outputs without modifying the workbook.
 
-## Planned Power BI deliverable
-Native PBIX for Power BI Desktop with Executive Overview, Sales & Profit Trends, Product & Discount Performance, Regional Performance, Customer & Segment Analysis, and Returns & Fulfillment. Fulfillment-time analysis is gated on Ship Date remediation.
+## Power BI project
+A native PBIP/TMDL/PBIR project bundle has been generated for this analysis and is provided as `RetailSalesPerformance-PBIP.zip` with this project delivery. It contains a seven-table semantic model, five single-direction relationships, explicit DAX measures, six report pages, and 24 visuals.
+
+Extract the ZIP directly into `C:\BI` so the folder becomes `C:\BI\RetailSalesPerformance`. Copy the original workbook into `C:\BI\RetailSalesPerformance\data\` without renaming it. The `SourceFilePath` parameter is preconfigured for this layout. Open `RetailSalesPerformance.pbip` in Power BI Desktop, refresh, mark `DimDate[Date]` as the date column, and import `RetailExecutiveTheme.json` if needed.
+
+The bundle passed static JSON and visual-field reference checks. It has not yet been opened or refreshed in Power BI Desktop, so it is not represented as a runtime-tested PBIX. See `powerbi/PBIP_PROJECT.md` for details.
 
 ## Privacy
 Do not commit the raw workbook or customer-level extracts. Publish aggregate outputs only unless licensing and privacy requirements are cleared.
@@ -68,7 +72,8 @@ Do not commit the raw workbook or customer-level extracts. Publish aggregate out
 - [x] Return keys matched to Orders
 - [x] First-pass aggregate analysis exported
 - [ ] Confirm business definitions and Ship Date encoding
-- [ ] Implement Power BI semantic model
-- [ ] Reconcile DAX measures to source calculations
+- [x] PBIP/TMDL/PBIR project authored and statically validated
+- [ ] Set local source workbook and refresh in Power BI Desktop
+- [ ] Reconcile DAX measures to source calculations in Desktop
 - [ ] Test filters, drill-through, accessibility and mobile layout in Desktop
 - [ ] Open and validate final PBIX in Desktop

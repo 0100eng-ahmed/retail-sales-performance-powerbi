@@ -1,79 +1,100 @@
 # Retail Sales & Business Performance Analytics
 
-An end-to-end Business Intelligence project based on a retail order-line workbook. Includes source profiling, exploratory analysis, business storytelling, semantic-model design, DAX specifications, and a native Power BI Desktop report target.
+An end-to-end retail business intelligence portfolio project: source profiling, exploratory analysis, business storytelling, a dimensional Power BI semantic model, DAX measures, and a six-page Power BI report.
 
-> Status: Source profiling and first-pass analysis are complete. The PBIP/TMDL/PBIR model and six-page report have been generated and statically validated. Power BI Desktop refresh/runtime validation is still pending; no tested PBIX is claimed yet.
+## Included project assets
 
-## Business scenario
-Leadership sees revenue growth but needs to know whether it is healthy growth: where profit is created or lost, how discount depth relates to margin, which products and regions need attention, and what the returns data actually supports.
+- Reproducible analysis outputs and Python scripts.
+- Power BI model/report design and implementation documentation.
+- A PBIP project package is distributed as a downloadable project archive.
+- The PBIP archive now includes a schema-compatible **anonymized Excel workbook** in `data/1- Raw Data - Business Data Set.xlsx`; no separate workbook download/copy is required when using that archive.
 
-## Source workbook
+> **Important:** The original workbook contains identifiable customer and manager names. The included sample workbook pseudonymizes customer names and IDs and replaces manager names with role labels. Order-line facts and numeric measures are preserved.
+
+## Business questions
+
+1. Is revenue growth accompanied by profit growth?
+2. Which categories, sub-categories, regions, and states create or destroy profit?
+3. How does discount depth relate to profitability?
+4. Which customer segments and shipping modes contribute most?
+5. How prevalent are returned orders, and what is their associated order value?
+6. What decisions should leadership prioritize?
+
+## Source data profile
+
 | Sheet | Rows | Columns | Grain |
 |---|---:|---:|---|
-| Orders | 9,994 | 20 | One row per order line; Row ID unique |
+| Orders | 9,994 | 20 | One order line; Row ID is unique |
 | Return | 296 | 2 | Returned order IDs |
 | People | 4 | 2 | Regional manager mapping |
 
-Order dates: 2014-01-03 through 2017-12-30. Raw workbook is excluded because it contains customer names and identifiers.
+Coverage: 2014-01-03 through 2017-12-30.
 
-## First-pass results
+## First-pass findings
+
 | KPI | Result |
 |---|---:|
 | Sales | $2,297,200.86 |
 | Profit | $286,397.02 |
 | Profit margin | 12.47% |
 | Quantity | 37,873 |
-| Orders | 5,009 |
-| Customers | 793 |
-| Products | 1,862 |
-| Returned orders | 296 (5.91%) |
+| Distinct orders | 5,009 |
+| Distinct customers | 793 |
+| Distinct products | 1,862 |
+| Returned orders | 296 (5.91% of orders) |
 
-### Findings
-- 2017 sales grew 20.36% vs 2016, while profit grew 14.24%.
-- Furniture produced $742.0K sales but only $18.5K profit (2.49% margin).
-- Tables (-$17.7K), Bookcases (-$3.5K), and Supplies (-$1.2K) recorded aggregate losses.
-- Texas produced $170.2K sales and -$25.7K profit; Central had the lowest regional margin (7.92%).
-- Discount levels of 30% and above are associated with negative aggregate profit. This is descriptive, not proof of causation.
-- Ship Date is malformed/ambiguous integer-like data; shipping-duration metrics are withheld until encoding is verified.
-- Return flags are order-level. Associated order sales are not refund values and must not be deducted as net sales.
+Selected findings:
+- Sales rose 20.36% in 2017 versus 2016, while profit rose 14.24%.
+- Furniture generated $741,999.80 in sales but only $18,451.27 in profit (~2.49% margin).
+- Technology and Office Supplies margins were approximately 17.39% and 17.03%.
+- Tables lost $17,725.48; Bookcases lost $3,472.56; Supplies lost $1,189.10.
+- Texas generated $170,188.05 in sales but lost $25,729.36.
+- High-discount rows show negative aggregate profit; this is descriptive association, not proof of causation.
+- Ship Date has inconsistent integer-like encodings and is excluded from shipping-duration metrics until verified.
 
-See documentation/business_story.md, documentation/customer_rfm_methodology.md, documentation/data_quality_report.json, documentation/data_dictionary.md, and documentation/powerbi_model_design.md.
+## Repository map
 
-### Customer RFM analysis
-A historical, quintile-based RFM segmentation was calculated for all 793 customers. The largest group is Needs Attention (229 customers); Champions (106 customers) account for $560.5K in recorded sales. Segment labels are heuristic, relative to the dataset end date (2017-12-30), and are not churn predictions.
+```text
+analysis/          Aggregate CSV outputs
+documentation/     Business story, data dictionary, quality and model notes
+powerbi/           DAX catalogue, report blueprint, PBIP setup guide
+scripts/           Reproducible analysis and validation scripts
+```
 
-## Structure
-- analysis/: aggregate CSV outputs
-- documentation/: data dictionary, quality review, narrative, model design
-- powerbi/: DAX catalogue, report blueprint, theme
-- scripts/: reproducible analysis script
+## Reproducibility
 
-## Reproduce
-Python 3.10+, pandas, openpyxl:
+Requirements: Python 3.10+, pandas, openpyxl.
 
-    pip install -r requirements.txt
-    python scripts/analyze_retail.py "path/to/1- Raw Data - Business Data Set.xlsx"
+```bash
+pip install -r requirements.txt
+python scripts/analyze_retail.py "path/to/1- Raw Data - Business Data Set.xlsx"
+python scripts/validate_project.py
+```
 
-The script reads the source and writes aggregate outputs without modifying the workbook.
+The analysis script reads the workbook and writes aggregate CSV outputs. It does not modify the source workbook.
 
-## Power BI project
-A native PBIP/TMDL/PBIR project bundle has been generated for this analysis and is provided as `RetailSalesPerformance-PBIP.zip` with this project delivery. It contains a seven-table semantic model, five single-direction relationships, explicit DAX measures, six report pages, and 24 visuals.
+## Power BI project setup
 
-Extract the ZIP directly into `C:\BI` so the folder becomes `C:\BI\RetailSalesPerformance`. Copy the original workbook into `C:\BI\RetailSalesPerformance\data\` without renaming it. The `SourceFilePath` parameter is preconfigured for this layout. Open `RetailSalesPerformance.pbip` in Power BI Desktop, refresh, mark `DimDate[Date]` as the date column, and import `RetailExecutiveTheme.json` if needed.
+See [PBIP project setup](powerbi/PBIP_PROJECT.md). The downloadable PBIP archive includes its anonymized workbook under the `data` directory. The shared `SourceFilePath` parameter defaults to:
 
-The bundle passed static JSON and visual-field reference checks. It has not yet been opened or refreshed in Power BI Desktop, so it is not represented as a runtime-tested PBIX. See `powerbi/PBIP_PROJECT.md` for details.
+`C:\\BI\\RetailSalesPerformance\\data\\1- Raw Data - Business Data Set.xlsx`
 
-## Privacy
-Do not commit the raw workbook or customer-level extracts. Publish aggregate outputs only unless licensing and privacy requirements are cleared.
+Extract the archive into `C:\\BI` to use the default path. If extracting elsewhere, update the one shared parameter in Power Query → Manage Parameters; all source queries use that parameter.
 
-## Validation
-- [x] Workbook sheets, schema, row counts and types inspected
-- [x] Duplicate and null checks completed
-- [x] Return keys matched to Orders
-- [x] First-pass aggregate analysis exported
-- [ ] Confirm business definitions and Ship Date encoding
-- [x] PBIP/TMDL/PBIR project authored and statically validated
-- [ ] Set local source workbook and refresh in Power BI Desktop
-- [ ] Reconcile DAX measures to source calculations in Desktop
-- [ ] Test filters, drill-through, accessibility and mobile layout in Desktop
-- [ ] Open and validate final PBIX in Desktop
+## Data privacy
+
+Do not publish the original workbook with identifiable names. Use the anonymized workbook distributed with the PBIP archive for portfolio demonstrations. The anonymized copy preserves customer grouping through stable pseudonymous IDs and preserves all numeric sales/profit/quantity values.
+
+## Validation status
+
+- [x] Workbook sheets, schema, row counts, and core numeric totals inspected
+- [x] Customer names/IDs and manager names pseudonymized in the distributed sample workbook
+- [x] Order-return key coverage checked
+- [x] First-pass business summaries generated
+- [x] Custom structural, TMDL-reference, and report-field checks passed
+- [ ] Microsoft Power BI Desktop refresh completed successfully on the recipient machine
+- [ ] DAX measures reconciled in the Power BI engine
+- [ ] Report interactions, accessibility, and mobile layout tested in Desktop
+- [ ] Final PBIX exported and runtime-validated
+
+Static validation is not a substitute for a successful Power BI Desktop refresh and runtime testing.

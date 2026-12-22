@@ -2,7 +2,7 @@
 
 An end-to-end Business Intelligence project based on a retail order-line workbook. Includes source profiling, exploratory analysis, business storytelling, semantic-model design, DAX specifications, and a native Power BI Desktop report target.
 
-> Status: Source profiling and first-pass exploratory analysis are complete. Power BI model/report implementation and validation in Power BI Desktop remain in progress. No tested PBIX is claimed yet.
+> Status: Source profiling and first-pass analysis are complete. The PBIP/TMDL/PBIR model and six-page report have been generated and statically validated. Power BI Desktop refresh/runtime validation is still pending; no tested PBIX is claimed yet.
 
 ## Business scenario
 Leadership sees revenue growth but needs to know whether it is healthy growth: where profit is created or lost, how discount depth relates to margin, which products and regions need attention, and what the returns data actually supports.

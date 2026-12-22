@@ -6,7 +6,7 @@ Customer-level metrics were calculated from the order-line table:
 - Frequency: distinct Order IDs.
 - Monetary: sum of Sales.
 
-Each R, F and M dimension was scored into quintiles. Recency is reverse-scored (more recent = higher score); frequency and monetary are forward-scored. Segments are heuristic labels:
+Each R, F and M dimension was scored into quintiles using percentile bins over the rank of each value (`rank(method='first')`) so ties are assigned deterministically. Recency is reverse-scored (lower recency = higher score); frequency and monetary are forward-scored. Recency is reverse-scored (more recent = higher score); frequency and monetary are forward-scored. Segments are heuristic labels:
 - Champions: R>=4, F>=4, M>=4
 - Loyal / Active: R>=3 and F>=3, excluding Champions
 - Recent Customers: R>=4 and F<=2, excluding earlier groups

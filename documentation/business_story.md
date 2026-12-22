@@ -41,3 +41,7 @@ There are 296 returned orders (5.91%). Those orders are associated with $180.5K 
 
 ## Limitations
 Four-year historical dataset; Ship Date is not a valid parsed date; returns are order-level flags, not refund transactions; findings are descriptive, not causal; confirm currency metadata before external publication.
+
+
+### 7. Customer value is concentrated across distinct RFM groups
+A historical RFM segmentation (relative to 2017-12-30) identifies 106 Champions with $560.5K recorded sales, 224 Loyal / Active customers with $649.6K, and 146 At Risk customers with $497.5K. The largest group is Needs Attention (229 customers). These are heuristic quintile-based groups, not churn predictions or current customer status. See customer_rfm_methodology.md.

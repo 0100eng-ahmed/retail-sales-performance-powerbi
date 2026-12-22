@@ -1,4 +1,4 @@
-State,Orders,Sales,Profit,Quantity,Profit_Margin
+State (Top 10 by Sales),Orders,Sales,Profit,Quantity,Profit_Margin
 California,1021,457687.6315,76381.3871,7667,0.16688541
 New York,562,310876.271,74038.5486,4224,0.23816082
 Texas,487,170188.0458,-25729.3563,3724,-0.15118192
